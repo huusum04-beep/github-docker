@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  # 1. Dịch vụ Web Laravel
+  app:
+    build: .
+    ports:
+      - "8000:80"   # Chạy ở cổng 8000
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+
+  # 2. Dịch vụ Database MySQL
+  db:
+    image: mysql:5.7
+    environment:
+      MYSQL_DATABASE: laravel_db
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306" 
+      
